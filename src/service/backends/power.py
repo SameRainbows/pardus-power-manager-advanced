@@ -164,9 +164,9 @@ def set_scsi_mode(powersave):
         for dir in listdir(scsi_host_path):
             if dir.startswith("host"):
                 if powersave:
-                    writefile("{}/{}/link_power_management_policy".format(scsi_host_path,dir),"max_performance")
-                else:
                     writefile("{}/{}/link_power_management_policy".format(scsi_host_path,dir),"min_power")
+                else:
+                    writefile("{}/{}/link_power_management_policy".format(scsi_host_path,dir),"max_performance")
 
 def set_usb_mode(powersave):
     if get("usb",True,"power"):
