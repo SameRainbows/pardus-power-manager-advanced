@@ -51,7 +51,7 @@ class battery:
                 self.level = 80
             elif level == "low":
                 self.level = 40
-            elif self.level == "clitical":
+            elif level == "critical":
                 self.level = 20
         else:
             self.level = 100
