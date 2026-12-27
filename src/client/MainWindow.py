@@ -208,10 +208,13 @@ class MainWindow:
         self.o("ui_combobox_osi").pack_start(cellrenderertext, True)
         self.o("ui_combobox_osi").add_attribute(cellrenderertext, "text", 0)
         osi = ""
-        if os.path.isfile("/etc/default/grub.d/99-ppm.conf"):
-            for line in readfile("/etc/default/grub.d/99-ppm.conf").split("\n"):
-                if "acpi_osi=\\\"" in line:
-                    osi = line.split("acpi_osi=\\\"")[1].split("\\\"")[0]
+        for grub_path in ("/etc/default/grub.d/99-ppm.cfg", "/etc/default/grub.d/99-ppm.conf"):
+            if os.path.isfile(grub_path):
+                for line in readfile(grub_path).split("\n"):
+                    if "acpi_osi=\\\"" in line:
+                        osi = line.split("acpi_osi=\\\"")[1].split("\\\"")[0]
+                        break
+                if osi:
                     break
         if osi in osis:
             self.o("ui_combobox_osi").set_active(osis.index(osi)+1)
