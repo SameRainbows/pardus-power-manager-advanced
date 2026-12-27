@@ -1,5 +1,7 @@
 import os
+import socket
 import string
+import sys
 
 def writefile(path,data):
     try:
@@ -40,10 +42,14 @@ def strings(filename, min=4):
             yield result
 
 
+_lock_socket = None
+
+
 def singleinstance():
+    global _lock_socket
     try:
-        import socket
         s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         s.bind('\0ppm_notify_lock')
-    except socket.error as e:
-        sys.exit (0)
+        _lock_socket = s
+    except socket.error:
+        sys.exit(0)
